@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartTools 2.0 - Free Online Tools</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif;}
+    body {background: #f2f6fc; color: #333;}
+    header {background: #0078ff; color: white; text-align: center; padding: 20px;}
+    header h1 {font-size: 2em;}
+    header p {opacity: 0.9;}
+    main {display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 30px; max-width: 1100px; margin: auto;}
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: 0.3s;
+    }
+    .card:hover {transform: translateY(-5px);}
+    .card h2 {color: #0078ff; margin-bottom: 10px;}
+    input, textarea, select {
+      width: 80%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+    button {
+      background: #0078ff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button:hover {background: #005fd1;}
+    .result {margin-top: 10px; font-weight: bold;}
+    footer {
+      text-align: center;
+      background: #0078ff;
+      color: white;
+      padding: 10px;
+      margin-top: 40px;
+    }
+    .ad-box {
+      border: 2px dashed #aaa;
+      padding: 15px;
+      text-align: center;
+      margin: 15px 20px;
+      background: #fafafa;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>⚙️ SmartTools 2.0</h1>
+    <p>All Your Daily Online Tools in One Place</p>
+  </header>
+
+  <div class="ad-box">Top Ad Space (Google AdSense Here)</div>
+
+  <main>
+    <!-- 1. BMI CALCULATOR -->
+    <div class="card">
+      <h2>🧮 BMI Calculator</h2>
+      <input type="number" id="weight" placeholder="Weight (kg)">
+      <input type="number" id="height" placeholder="Height (m)">
+      <button onclick="calcBMI()">Calculate</button>
+      <div class="result" id="bmiResult"></div>
+    </div>
+
+    <!-- 2. AGE CALCULATOR -->
+    <div class="card">
+      <h2>🎂 Age Calculator</h2>
+      <input type="date" id="birthDate">
+      <button onclick="calcAge()">Calculate</button>
+      <div class="result" id="ageResult"></div>
+    </div>
+
+    <!-- 3. WORD COUNTER -->
+    <div class="card">
+      <h2>📝 Word Counter</h2>
+      <textarea id="wordText" rows="4" placeholder="Type or paste your text here..."></textarea>
+      <button onclick="countWords()">Count Words</button>
+      <div class="result" id="wordResult"></div>
+    </div>
+
+    <!-- 4. PASSWORD GENERATOR -->
+    <div class="card">
+      <h2>🔐 Password Generator</h2>
+      <input type="number" id="passLength" placeholder="Password length (e.g. 10)">
+      <button onclick="genPassword()">Generate</button>
+      <div class="result" id="passResult"></div>
+    </div>
+
+    <!-- 5. TEXT CASE CONVERTER -->
+    <div class="card">
+      <h2>🔤 Text Case Converter</h2>
+      <textarea id="caseText" rows="4" placeholder="Enter your text..."></textarea><br>
+      <button onclick="toUpper()">UPPERCASE</button>
+      <button onclick="toLower()">lowercase</button>
+      <div class="result" id="caseResult"></div>
+    </div>
+  </main>
+
+  <div class="ad-box">Bottom Ad Space (Google AdSense Here)</div>
+
+  <footer>
+    <p>© 2025 SmartTools | Created by Arslan</p>
+  </footer>
+
+  <script>
+    // BMI
+    function calcBMI() {
+      const w = parseFloat(document.getElementById('weight').value);
+      const h = parseFloat(document.getElementById('height').value);
+      if (!w || !h) return document.getElementById('bmiResult').innerText = "Enter valid numbers.";
+      const bmi = (w / (h * h)).toFixed(2);
+      let msg = "";
+      if (bmi < 18.5) msg = "Underweight 😕";
+      else if (bmi < 24.9) msg = "Normal 😊";
+      else if (bmi < 29.9) msg = "Overweight 😐";
+      else msg = "Obese 😟";
+      document.getElementById('bmiResult').innerText = `Your BMI: ${bmi} (${msg})`;
+    }
+
+    // AGE
+    function calcAge() {
+      const birth = document.getElementById('birthDate').value;
+      if (!birth) return document.getElementById('ageResult').innerText = "Please enter your birth date.";
+      const diff = Date.now() - new Date(birth).getTime();
+      const age = new Date(diff).getUTCFullYear() - 1970;
+      document.getElementById('ageResult').innerText = `You are ${age} years old 🎉`;
+    }
+
+    // WORD COUNTER
+    function countWords() {
+      const text = document.getElementById('wordText').value.trim();
+      if (!text) return document.getElementById('wordResult').innerText = "No text entered.";
+      const words = text.split(/\s+/).filter(n => n !== "").length;
+      const chars = text.length;
+      document.getElementById('wordResult').innerText = `Words: ${words} | Characters: ${chars}`;
+    }
+
+    // PASSWORD GENERATOR
+    function genPassword() {
+      const length = parseInt(document.getElementById('passLength').value);
+      if (!length || length < 4) return document.getElementById('passResult').innerText = "Enter length (min 4).";
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+      let pass = "";
+      for (let i = 0; i < length; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+      document.getElementById('passResult').innerText = pass;
+    }
+
+    // TEXT CASE CONVERTER
+    function toUpper() {
+      const text = document.getElementById('caseText').value;
+      document.getElementById('caseResult').innerText = text.toUpperCase();
+    }
+    function toLower() {
+      const text = document.getElementById('caseText').value;
+      document.getElementById('caseResult').innerText = text.toLowerCase();
+    }
+  </script>
+</body>
+</html>
